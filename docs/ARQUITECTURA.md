@@ -117,6 +117,10 @@ confía en la persona y el error aparece en el chat si no la hay.
 
 ## Volumen
 
+`project.settings.volume` es el volumen general: el mezclador (`engine/audio.ts`) lo aplica a
+la suma de todos los clips, así que vale igual para la vista previa y la exportación. Por
+encima de 1, `softLimit` redondea los picos.
+
 El valor del clip es volumen percibido; `loudnessGain` (`evaluate.ts`) lo pasa a amplitud:
 10 dB por cada mitad o doble. No volver a multiplicar la muestra por el valor directo.
 

@@ -23,6 +23,7 @@ No hace falta saber programar, crear cuentas ni instalar nada más.
   cambiar la velocidad. Se puede alejar hasta ver media hora de una vez.
 - 506 transiciones (se arrastran entre dos clips), filtros, efectos, color y pantalla verde.
 - Textos con estilos y animaciones, y 115 efectos de sonido incluidos.
+- Volumen de cada clip y **volumen general** de todo el video.
 - **Animar el movimiento** de un video, imagen o texto: marcas a dónde va y cuánto tarda.
 - Recortar la imagen y pasar a vertical (Reels y TikTok), cuadrado u horizontal.
 - Importar tus archivos o descargarlos **desde un enlace** (YouTube y otras páginas).
@@ -109,8 +110,9 @@ npm test         # pruebas
 npm run dist     # instalador en dist/
 ```
 
-Cómo está hecho: [arquitectura](docs/ARQUITECTURA.md). Cómo colaborar:
-[CONTRIBUTING](CONTRIBUTING.md).
+Cómo está hecho: [arquitectura](docs/ARQUITECTURA.md). Qué IA hizo cada parte:
+[cómo se construyó](docs/DESARROLLO.md). Qué trae cada versión: [cambios](docs/CAMBIOS.md).
+Cómo colaborar: [CONTRIBUTING](CONTRIBUTING.md).
 
 ## Licencia
 

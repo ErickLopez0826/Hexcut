@@ -8,6 +8,9 @@ privados.
 
 **Un cambio:**
 
+`main` es la aplicación oficial y `pruebas` recoge los avances: parte de `pruebas` y pide
+incorporar tus cambios ahí.
+
 1. `npm ci` y `npm run dev`.
 2. Lee las reglas de código en [AGENTS.md](AGENTS.md) y la [arquitectura](docs/ARQUITECTURA.md).
 3. Antes de enviarlo: `npm run typecheck`, `npm test` y `npm run build`.
