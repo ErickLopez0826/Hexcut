@@ -1,6 +1,6 @@
 /** Mezclador único: la reproducción y la exportación producen exactamente el mismo audio. */
 import type { AudioBufferSink, WrappedAudioBuffer } from 'mediabunny'
-import { audibleClips, audioGain, sourceTime } from '../../core/evaluate.ts'
+import { audibleClips, audioGain, loudnessGain, softLimit, sourceTime } from '../../core/evaluate.ts'
 import { clipEnd, type Clip, type Project } from '../../core/model.ts'
 import type { MediaPool } from './media.ts'
 
@@ -70,9 +70,11 @@ export class Mixer {
       await stream?.close()
       this.streams.delete(key)
     }
+    const master = loudnessGain(project.settings.volume)
+    const finish = (sample: number) => Math.max(-1, Math.min(1, master > 1 ? softLimit(sample * master) : sample * master))
     for (let i = 0; i < frames; i++) {
-      left[i] = Math.max(-1, Math.min(1, left[i]!))
-      right[i] = Math.max(-1, Math.min(1, right[i]!))
+      left[i] = finish(left[i]!)
+      right[i] = finish(right[i]!)
     }
     return [left, right]
   }

@@ -24,6 +24,12 @@ el proyecto deja de encontrarlo.
 El volumen de un clip es lo fuerte que se oye: 50 % suena a la mitad, 200 % al doble y 1 %
 casi no se oye.
 
+**Volumen general:** la barra sobre la línea de tiempo sube o baja todo el video a la vez,
+sin tocar los clips; se oye así y así se exporta. Doble clic la devuelve a 100 %. Por encima
+de 100 %, lo que ya sonaba muy alto se suaviza para que no chasquee.
+
+El tiempo bajo el video se lee `minutos:segundos.décimas`.
+
 **Ver más a la vez:** `Ctrl` + rueda sobre la línea de tiempo la aleja (hasta unos 30
 minutos a la vista) y el botón **Pistas compactas** las hace más bajas. El botón de
 porcentaje bajo el video (o `Ctrl` + rueda sobre él) aleja la vista previa y deja margen

@@ -61,6 +61,7 @@ import {
 } from '../../core/model.ts'
 import { findSound } from '../../core/catalog/sounds.ts'
 import { actions, currentTime, editor, run, seek, setUi, usePlayer, useProject, useUi } from '../app.ts'
+import { MasterVolume } from './MasterVolume.tsx'
 import { Tip } from './Tip.tsx'
 import { ToolDemo } from './ToolDemo.tsx'
 import { Waveform } from './Waveform.tsx'
@@ -1648,6 +1649,8 @@ export function Timeline() {
             {selection.length} clips seleccionados
           </span>
         )}
+
+        <MasterVolume />
 
         <div className="tl-zoom-controls">
           <Tip title={compact ? 'Pistas normales' : 'Pistas compactas'} text="Con pistas más bajas caben más a la vez." below>

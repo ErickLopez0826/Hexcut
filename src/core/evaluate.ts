@@ -39,6 +39,15 @@ export const sourceTime = (clip: Clip, time: number) => clip.sourceIn + (time - 
  */
 export const loudnessGain = (volume: number) => Math.max(0, volume) ** Math.log2(10 ** 0.5)
 
+/**
+ * Al subir el volumen general, lo que ya sonaba alto se redondea poco a poco en lugar de
+ * cortarse de golpe, que se oye como un chasquido.
+ */
+export function softLimit(sample: number): number {
+  const level = Math.abs(sample)
+  return level <= 0.8 ? sample : Math.sign(sample) * (0.8 + 0.2 * Math.tanh((level - 0.8) / 0.2))
+}
+
 export function audioGain(clip: Clip, local: number): number {
   if (clip.muted || local < 0 || local > clip.duration) return 0
   let gain = loudnessGain(clipValue(clip, 'volume', local))

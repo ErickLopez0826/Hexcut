@@ -176,7 +176,9 @@ export const projectSchema = z.object({
     width: z.number().int().min(16).max(7680),
     height: z.number().int().min(16).max(7680),
     fps: z.number().int().min(1).max(120),
-    background: hex
+    background: hex,
+    /** Volumen general de todo el video; se entiende igual que el de un clip. */
+    volume: z.number().min(0).max(2)
   }),
   assets: z.array(assetSchema),
   /** El primer elemento es la capa del fondo. */
@@ -259,7 +261,7 @@ export function createProject(name = 'Proyecto sin título', format: FormatId = 
   return {
     version: 1,
     name,
-    settings: { format, width, height, fps: 30, background: '#000000' },
+    settings: { format, width, height, fps: 30, background: '#000000', volume: 1 },
     assets: [],
     tracks: [createTrack('audio', 'Audio 1'), createTrack('visual', 'Video 1'), createTrack('visual', 'Texto')],
     markers: []
@@ -268,7 +270,8 @@ export function createProject(name = 'Proyecto sin título', format: FormatId = 
 
 /** Completa los campos que no existían en proyectos guardados por versiones anteriores. */
 export function migrateProject(raw: unknown): unknown {
-  const project = structuredClone(raw) as { tracks?: { clips?: Record<string, any>[] }[] }
+  const project = structuredClone(raw) as { settings?: Record<string, unknown>; tracks?: { clips?: Record<string, any>[] }[] }
+  if (project?.settings) project.settings['volume'] ??= 1
   for (const track of project?.tracks ?? []) {
     for (const clip of track.clips ?? []) {
       clip['filterAmount'] ??= 1

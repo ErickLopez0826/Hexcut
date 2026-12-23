@@ -1,15 +1,10 @@
 import { Crop, Maximize, Minimize, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { findClip, projectDuration } from '../../core/model.ts'
+import { formatClock } from '../../core/time.ts'
 import { engine, previewCanvas, seek, setUi, togglePlay, useProject, usePlayer, useUi } from '../app.ts'
 import { Tip } from './Tip.tsx'
 import { Gizmo } from './Gizmo.tsx'
-
-export const timecode = (s: number, fps = 30) => {
-  const frames = Math.round(s * fps)
-  const two = (n: number) => String(n).padStart(2, '0')
-  return `${two(Math.floor(frames / fps / 60))}:${two(Math.floor(frames / fps) % 60)}.${two(frames % fps)}`
-}
 
 /** La vista previa a pantalla completa, con sus propios controles. */
 export function toggleFullscreen() {
@@ -60,7 +55,7 @@ export function Preview() {
   const kind = selected ? findClip(project, selected)?.clip.kind : undefined
   const stage = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
-  const { width, height, fps } = project.settings
+  const { width, height } = project.settings
   // Alejar la vista deja margen alrededor del video, para colocar cosas fuera del encuadre.
   const [viewZoom, setViewZoom] = useState(1)
   const scale = full ? 1 : viewZoom
@@ -115,7 +110,7 @@ export function Preview() {
             onPointerUp={(e) => e.currentTarget.blur()}
           />
         )}
-        <span className="time">{timecode(time, fps)}</span>
+        <span className="time" title="Minutos, segundos y décimas">{formatClock(time)}</span>
         <Tip title="Ir al inicio" keys="Inicio"><button className="btn ghost icon" onClick={() => seek(0)} aria-label="Ir al inicio"><SkipBack size={16} /></button></Tip>
         <Tip title={playing ? 'Pausar' : 'Reproducir'} keys="Espacio">
           <button className="play hexagon" onClick={togglePlay} aria-label={playing ? 'Pausar' : 'Reproducir'}>
@@ -123,7 +118,7 @@ export function Preview() {
           </button>
         </Tip>
         <Tip title="Ir al final" keys="Fin"><button className="btn ghost icon" onClick={() => seek(duration)} aria-label="Ir al final"><SkipForward size={16} /></button></Tip>
-        <span className="time dim">{timecode(duration, fps)}</span>
+        <span className="time dim" title="Duración total">{formatClock(duration)}</span>
         <Tip title="Recortar imagen" text="Elige qué parte del video o la foto se ve">
           <button
             className="btn ghost icon"

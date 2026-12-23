@@ -889,3 +889,10 @@
 
 /* Pistas bajas: caben más a la vez. */
 .tl.tl-compact { --tl-track-h: 30px; }
+
+/* Volumen general, junto a la escala de la línea de tiempo. */
+.tl-master { display: flex; align-items: center; gap: 6px; min-width: 0; margin-left: auto; margin-right: 12px; color: var(--text-dim); }
+.tl-master input.tl-zoom-slider { width: 90px; }
+.tl-master-label { font-size: 11px; white-space: nowrap; }
+.tl-master-value { flex: none; width: 36px; font: 11px Consolas, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tl-master.changed { color: var(--accent); }

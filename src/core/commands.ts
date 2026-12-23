@@ -248,12 +248,13 @@ const projectSettings = define({
   name: 'project.settings',
   title: 'Ajustes del proyecto',
   description:
-    'Cambia nombre, formato (youtube 16:9, reels = Reels y TikTok 9:16, square, portrait), fps o color de fondo.',
+    'Cambia nombre, formato (youtube 16:9, reels = Reels y TikTok 9:16, square, portrait), fps, color de fondo o el volumen general.',
   params: z.object({
     name: z.string().min(1).optional(),
     format: z.enum(FORMAT_IDS).optional(),
     fps: z.number().int().min(1).max(120).optional(),
     background: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+    volume: z.number().min(0).max(2).optional().describe('Volumen de todo el video a la vez: 1 = original, 0.5 = la mitad de fuerte, 2 = el doble'),
     fit: z
       .enum(FITS)
       .optional()
@@ -263,6 +264,7 @@ const projectSettings = define({
     if (p.name) d.name = p.name
     if (p.fps) d.settings.fps = p.fps
     if (p.background) d.settings.background = p.background
+    if (p.volume !== undefined) d.settings.volume = p.volume
     if (p.format) {
       d.settings.format = p.format
       d.settings.width = FORMATS[p.format].width
