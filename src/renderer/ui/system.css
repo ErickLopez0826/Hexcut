@@ -1,0 +1,157 @@
+/* Styles for SystemDialog. Uses only variables from theme.css. */
+
+.modal.system-modal {
+  max-width: 600px;
+}
+
+.system-body {
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.system-state {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.system-state.error {
+  color: var(--danger);
+}
+
+/* ---------- hardware summary ---------- */
+
+.system-hardware {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto minmax(0, 1.35fr);
+  gap: 8px 16px;
+  padding: 10px 12px;
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+}
+
+.system-hw-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.system-hw-label {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.system-hw-value {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.system-hw-value.muted {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.system-hw-meta {
+  color: var(--text-dim);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* ---------- feature rows ---------- */
+
+.system-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.system-feature {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.system-feature:first-child {
+  padding-top: 2px;
+}
+
+.system-feature:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.system-feature-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.system-feature-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.system-status {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.system-status.status-ok {
+  color: var(--accent);
+}
+
+.system-status.status-slow,
+.system-status.status-limited {
+  color: var(--title);
+}
+
+.system-status.status-no {
+  color: var(--danger);
+}
+
+.system-feature-detail {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.system-specs {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 2px 12px;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--text-dim);
+}
+
+.system-specs dt {
+  font-weight: 500;
+}
+
+.system-specs dd {
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* ---------- footer ---------- */
+
+.modal-foot.system-foot {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.system-footnote {
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.35;
+}

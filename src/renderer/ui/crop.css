@@ -1,0 +1,279 @@
+/* Crop dialog styles. Uses only variables from theme.css. */
+
+.crop-modal {
+  max-width: min(92vw, 960px);
+  height: min(88vh, 720px);
+}
+
+.crop-head-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.crop-size-badge {
+  padding: 3px 8px;
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.crop-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.crop-ratios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.crop-ratios-label {
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+
+.crop-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.crop-status {
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: center;
+}
+
+.crop-status.error {
+  color: var(--danger);
+}
+
+.crop-frame {
+  position: relative;
+  flex-shrink: 0;
+  user-select: none;
+  touch-action: none;
+}
+
+.crop-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-0);
+}
+
+.crop-shade-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.crop-shade {
+  position: absolute;
+  box-shadow: 0 0 0 9999px rgba(14, 16, 20, 0.72);
+}
+
+.crop-box {
+  position: absolute;
+  border: 1px solid var(--accent);
+  cursor: move;
+  touch-action: none;
+}
+
+.crop-box.dragging {
+  border-color: var(--text);
+}
+
+.crop-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.crop-grid-line {
+  position: absolute;
+  background: rgba(232, 235, 240, 0.28);
+  transition: background var(--fast) var(--ease);
+}
+
+.crop-box.dragging .crop-grid-line {
+  background: rgba(53, 224, 180, 0.45);
+}
+
+.crop-grid-v1 {
+  top: 0;
+  bottom: 0;
+  left: 33.3333%;
+  width: 1px;
+}
+
+.crop-grid-v2 {
+  top: 0;
+  bottom: 0;
+  left: 66.6667%;
+  width: 1px;
+}
+
+.crop-grid-h1 {
+  left: 0;
+  right: 0;
+  top: 33.3333%;
+  height: 1px;
+}
+
+.crop-grid-h2 {
+  left: 0;
+  right: 0;
+  top: 66.6667%;
+  height: 1px;
+}
+
+/* Handles: generous hit area with crisp hexagonal/angular visual markers */
+.crop-handle {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+
+.crop-handle::after {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+  transition: transform var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.crop-handle:hover::after {
+  background: var(--text);
+  transform: scale(1.2);
+}
+
+/* Corner handles */
+.crop-handle-nw,
+.crop-handle-ne,
+.crop-handle-sw,
+.crop-handle-se {
+  width: 18px;
+  height: 18px;
+}
+
+.crop-handle-nw::after,
+.crop-handle-ne::after,
+.crop-handle-sw::after,
+.crop-handle-se::after {
+  top: 4px;
+  left: 4px;
+  width: 10px;
+  height: 10px;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+.crop-handle-nw {
+  top: -9px;
+  left: -9px;
+  cursor: nwse-resize;
+}
+
+.crop-handle-ne {
+  top: -9px;
+  right: -9px;
+  cursor: nesw-resize;
+}
+
+.crop-handle-sw {
+  bottom: -9px;
+  left: -9px;
+  cursor: nesw-resize;
+}
+
+.crop-handle-se {
+  bottom: -9px;
+  right: -9px;
+  cursor: nwse-resize;
+}
+
+/* Edge handles */
+.crop-handle-n,
+.crop-handle-s {
+  left: 16px;
+  right: 16px;
+  height: 14px;
+  cursor: ns-resize;
+}
+
+.crop-handle-n {
+  top: -7px;
+}
+
+.crop-handle-s {
+  bottom: -7px;
+}
+
+.crop-handle-n::after,
+.crop-handle-s::after {
+  top: 5px;
+  left: 50%;
+  width: 24px;
+  height: 4px;
+  margin-left: -12px;
+  clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 50%, calc(100% - 3px) 100%, 3px 100%, 0 50%);
+}
+
+.crop-handle-e,
+.crop-handle-w {
+  top: 16px;
+  bottom: 16px;
+  width: 14px;
+  cursor: ew-resize;
+}
+
+.crop-handle-e {
+  right: -7px;
+}
+
+.crop-handle-w {
+  left: -7px;
+}
+
+.crop-handle-e::after,
+.crop-handle-w::after {
+  left: 5px;
+  top: 50%;
+  width: 4px;
+  height: 24px;
+  margin-top: -12px;
+  clip-path: polygon(50% 0, 100% 3px, 100% calc(100% - 3px), 50% 100%, 0 calc(100% - 3px), 0 3px);
+}
+
+.crop-foot {
+  justify-content: space-between;
+}
+
+.crop-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

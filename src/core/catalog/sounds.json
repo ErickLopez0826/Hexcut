@@ -1,0 +1,807 @@
+[
+ {
+  "id": "whoosh-01",
+  "category": "Whoosh",
+  "name": "Whoosh 1",
+  "duration": 1.007,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "whoosh-02",
+  "category": "Whoosh",
+  "name": "Whoosh 2",
+  "duration": 0.961,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "whoosh-03",
+  "category": "Whoosh",
+  "name": "Whoosh 3",
+  "duration": 0.413,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "whoosh-04",
+  "category": "Whoosh",
+  "name": "Whoosh 4",
+  "duration": 0.146,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "whoosh-05",
+  "category": "Whoosh",
+  "name": "Whoosh 5",
+  "duration": 1.007,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "whoosh-06",
+  "category": "Whoosh",
+  "name": "Whoosh 6",
+  "duration": 0.96,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "whoosh-07",
+  "category": "Whoosh",
+  "name": "Whoosh 7",
+  "duration": 0.343,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "whoosh-08",
+  "category": "Whoosh",
+  "name": "Whoosh 8",
+  "duration": 0.146,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "sweep-01",
+  "category": "Barrido",
+  "name": "Barrido 1",
+  "duration": 1.207,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sweep-02",
+  "category": "Barrido",
+  "name": "Barrido 2",
+  "duration": 1.407,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sweep-03",
+  "category": "Barrido",
+  "name": "Barrido 3",
+  "duration": 1.607,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sweep-04",
+  "category": "Barrido",
+  "name": "Barrido 4",
+  "duration": 1.907,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sweep-05",
+  "category": "Barrido",
+  "name": "Barrido 5",
+  "duration": 2.407,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sweep-06",
+  "category": "Barrido",
+  "name": "Barrido 6",
+  "duration": 1.307,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sweep-07",
+  "category": "Barrido",
+  "name": "Barrido 7",
+  "duration": 1.407,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sweep-08",
+  "category": "Barrido",
+  "name": "Barrido 8",
+  "duration": 1.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "riser-01",
+  "category": "Tensión",
+  "name": "Tensión 1",
+  "duration": 1.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "riser-02",
+  "category": "Tensión",
+  "name": "Tensión 2",
+  "duration": 2.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "riser-03",
+  "category": "Tensión",
+  "name": "Tensión 3",
+  "duration": 2.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "riser-04",
+  "category": "Tensión",
+  "name": "Tensión 4",
+  "duration": 3.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "riser-05",
+  "category": "Tensión",
+  "name": "Tensión 5",
+  "duration": 4.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "riser-06",
+  "category": "Tensión",
+  "name": "Tensión 6",
+  "duration": 4.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "riser-07",
+  "category": "Tensión",
+  "name": "Tensión 7",
+  "duration": 3.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "riser-08",
+  "category": "Tensión",
+  "name": "Tensión 8",
+  "duration": 1.507,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "rise-01",
+  "category": "Subida",
+  "name": "Subida 1",
+  "duration": 1.133,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "rise-02",
+  "category": "Subida",
+  "name": "Subida 2",
+  "duration": 0.436,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "rise-03",
+  "category": "Subida",
+  "name": "Subida 3",
+  "duration": 1.144,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "rise-04",
+  "category": "Subida",
+  "name": "Subida 4",
+  "duration": 0.483,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "rise-05",
+  "category": "Subida",
+  "name": "Subida 5",
+  "duration": 0.587,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "rise-06",
+  "category": "Subida",
+  "name": "Subida 6",
+  "duration": 0.366,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "rise-07",
+  "category": "Subida",
+  "name": "Subida 7",
+  "duration": 0.61,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "rise-08",
+  "category": "Subida",
+  "name": "Subida 8",
+  "duration": 0.459,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "swell-01",
+  "category": "Crescendo",
+  "name": "Crescendo 1",
+  "duration": 1.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "swell-02",
+  "category": "Crescendo",
+  "name": "Crescendo 2",
+  "duration": 2.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "swell-03",
+  "category": "Crescendo",
+  "name": "Crescendo 3",
+  "duration": 2.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "swell-04",
+  "category": "Crescendo",
+  "name": "Crescendo 4",
+  "duration": 3.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "swell-05",
+  "category": "Crescendo",
+  "name": "Crescendo 5",
+  "duration": 2.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "swell-06",
+  "category": "Crescendo",
+  "name": "Crescendo 6",
+  "duration": 3.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "swell-07",
+  "category": "Crescendo",
+  "name": "Crescendo 7",
+  "duration": 1.507,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "swell-08",
+  "category": "Crescendo",
+  "name": "Crescendo 8",
+  "duration": 2.507,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "impact-01",
+  "category": "Golpe",
+  "name": "Golpe 1",
+  "duration": 0.736,
+  "source": "rubberduck, Breaking, falling & hit"
+ },
+ {
+  "id": "impact-02",
+  "category": "Golpe",
+  "name": "Golpe 2",
+  "duration": 0.641,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "impact-03",
+  "category": "Golpe",
+  "name": "Golpe 3",
+  "duration": 0.244,
+  "source": "rubberduck, Breaking, falling & hit"
+ },
+ {
+  "id": "impact-04",
+  "category": "Golpe",
+  "name": "Golpe 4",
+  "duration": 0.254,
+  "source": "rubberduck, Breaking, falling & hit"
+ },
+ {
+  "id": "impact-05",
+  "category": "Golpe",
+  "name": "Golpe 5",
+  "duration": 0.784,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "impact-06",
+  "category": "Golpe",
+  "name": "Golpe 6",
+  "duration": 0.136,
+  "source": "rubberduck, Breaking, falling & hit"
+ },
+ {
+  "id": "impact-07",
+  "category": "Golpe",
+  "name": "Golpe 7",
+  "duration": 0.804,
+  "source": "rubberduck, Breaking, falling & hit"
+ },
+ {
+  "id": "impact-08",
+  "category": "Golpe",
+  "name": "Golpe 8",
+  "duration": 0.694,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "boom-01",
+  "category": "Boom",
+  "name": "Boom 1",
+  "duration": 3.807,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "boom-02",
+  "category": "Boom",
+  "name": "Boom 2",
+  "duration": 5.407,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "boom-03",
+  "category": "Boom",
+  "name": "Boom 3",
+  "duration": 2.407,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "boom-04",
+  "category": "Boom",
+  "name": "Boom 4",
+  "duration": 4.307,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "boom-05",
+  "category": "Boom",
+  "name": "Boom 5",
+  "duration": 3.807,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "boom-06",
+  "category": "Boom",
+  "name": "Boom 6",
+  "duration": 6.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "boom-07",
+  "category": "Boom",
+  "name": "Boom 7",
+  "duration": 2.227,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "boom-08",
+  "category": "Boom",
+  "name": "Boom 8",
+  "duration": 4.307,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sub-drop-01",
+  "category": "Bajón grave",
+  "name": "Bajón grave 1",
+  "duration": 1.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sub-drop-02",
+  "category": "Bajón grave",
+  "name": "Bajón grave 2",
+  "duration": 1.507,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sub-drop-03",
+  "category": "Bajón grave",
+  "name": "Bajón grave 3",
+  "duration": 2.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sub-drop-04",
+  "category": "Bajón grave",
+  "name": "Bajón grave 4",
+  "duration": 3.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sub-drop-05",
+  "category": "Bajón grave",
+  "name": "Bajón grave 5",
+  "duration": 0.707,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sub-drop-06",
+  "category": "Bajón grave",
+  "name": "Bajón grave 6",
+  "duration": 2.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sub-drop-07",
+  "category": "Bajón grave",
+  "name": "Bajón grave 7",
+  "duration": 1.207,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "sub-drop-08",
+  "category": "Bajón grave",
+  "name": "Bajón grave 8",
+  "duration": 2.507,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "drop-01",
+  "category": "Caída",
+  "name": "Caída 1",
+  "duration": 0.139,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "drop-02",
+  "category": "Caída",
+  "name": "Caída 2",
+  "duration": 0.265,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "drop-03",
+  "category": "Caída",
+  "name": "Caída 3",
+  "duration": 0.424,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "drop-04",
+  "category": "Caída",
+  "name": "Caída 4",
+  "duration": 0.459,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "drop-05",
+  "category": "Caída",
+  "name": "Caída 5",
+  "duration": 0.738,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "drop-06",
+  "category": "Caída",
+  "name": "Caída 6",
+  "duration": 1.284,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "drop-07",
+  "category": "Caída",
+  "name": "Caída 7",
+  "duration": 0.154,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "drop-08",
+  "category": "Caída",
+  "name": "Caída 8",
+  "duration": 0.195,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "pop-01",
+  "category": "Pop",
+  "name": "Pop 1",
+  "duration": 0.265,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "pop-02",
+  "category": "Pop",
+  "name": "Pop 2",
+  "duration": 0.154,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "pop-03",
+  "category": "Pop",
+  "name": "Pop 3",
+  "duration": 0.106,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "pop-04",
+  "category": "Pop",
+  "name": "Pop 4",
+  "duration": 0.126,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "pop-05",
+  "category": "Pop",
+  "name": "Pop 5",
+  "duration": 0.282,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "pop-06",
+  "category": "Pop",
+  "name": "Pop 6",
+  "duration": 0.265,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "pop-07",
+  "category": "Pop",
+  "name": "Pop 7",
+  "duration": 0.32,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "pop-08",
+  "category": "Pop",
+  "name": "Pop 8",
+  "duration": 0.168,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "click-01",
+  "category": "Clic",
+  "name": "Clic 1",
+  "duration": 0.104,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "click-02",
+  "category": "Clic",
+  "name": "Clic 2",
+  "duration": 0.1,
+  "source": "Kenney, UI Audio"
+ },
+ {
+  "id": "click-03",
+  "category": "Clic",
+  "name": "Clic 3",
+  "duration": 0.052,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "click-04",
+  "category": "Clic",
+  "name": "Clic 4",
+  "duration": 0.047,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "click-05",
+  "category": "Clic",
+  "name": "Clic 5",
+  "duration": 0.066,
+  "source": "Kenney, UI Audio"
+ },
+ {
+  "id": "click-06",
+  "category": "Clic",
+  "name": "Clic 6",
+  "duration": 0.321,
+  "source": "Kenney, UI Audio"
+ },
+ {
+  "id": "click-07",
+  "category": "Clic",
+  "name": "Clic 7",
+  "duration": 0.018,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "click-08",
+  "category": "Clic",
+  "name": "Clic 8",
+  "duration": 0.062,
+  "source": "Kenney, UI Audio"
+ },
+ {
+  "id": "notify-01",
+  "category": "Aviso",
+  "name": "Aviso 1",
+  "duration": 0.296,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "notify-02",
+  "category": "Aviso",
+  "name": "Aviso 2",
+  "duration": 0.497,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "notify-03",
+  "category": "Aviso",
+  "name": "Aviso 3",
+  "duration": 1.168,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "notify-04",
+  "category": "Aviso",
+  "name": "Aviso 4",
+  "duration": 1.678,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "notify-05",
+  "category": "Aviso",
+  "name": "Aviso 5",
+  "duration": 0.168,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "notify-06",
+  "category": "Aviso",
+  "name": "Aviso 6",
+  "duration": 0.546,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "notify-07",
+  "category": "Aviso",
+  "name": "Aviso 7",
+  "duration": 0.339,
+  "source": "Kenney, Interface Sounds"
+ },
+ {
+  "id": "notify-08",
+  "category": "Aviso",
+  "name": "Aviso 8",
+  "duration": 1.504,
+  "source": "Kenney, Digital Audio"
+ },
+ {
+  "id": "ambience-01",
+  "category": "Ambiente",
+  "name": "Ambiente 1",
+  "duration": 5.007,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "ambience-02",
+  "category": "Ambiente",
+  "name": "Ambiente 2",
+  "duration": 5.007,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "ambience-03",
+  "category": "Ambiente",
+  "name": "Ambiente 3",
+  "duration": 5.007,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "ambience-04",
+  "category": "Ambiente",
+  "name": "Ambiente 4",
+  "duration": 5.007,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "ambience-05",
+  "category": "Ambiente",
+  "name": "Ambiente 5",
+  "duration": 5.007,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "ambience-06",
+  "category": "Ambiente",
+  "name": "Ambiente 6",
+  "duration": 5.007,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "ambience-07",
+  "category": "Ambiente",
+  "name": "Ambiente 7",
+  "duration": 5.007,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "ambience-08",
+  "category": "Ambiente",
+  "name": "Ambiente 8",
+  "duration": 5.007,
+  "source": "Kenney, Sci-fi Sounds"
+ },
+ {
+  "id": "bed-01",
+  "category": "Fondo",
+  "name": "Fondo 1",
+  "duration": 10.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "bed-02",
+  "category": "Fondo",
+  "name": "Fondo 2",
+  "duration": 10.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "bed-03",
+  "category": "Fondo",
+  "name": "Fondo 3",
+  "duration": 10.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "bed-04",
+  "category": "Fondo",
+  "name": "Fondo 4",
+  "duration": 10.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "bed-05",
+  "category": "Fondo",
+  "name": "Fondo 5",
+  "duration": 10.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "bed-06",
+  "category": "Fondo",
+  "name": "Fondo 6",
+  "duration": 10.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "bed-07",
+  "category": "Fondo",
+  "name": "Fondo 7",
+  "duration": 10.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "bed-08",
+  "category": "Fondo",
+  "name": "Fondo 8",
+  "duration": 10.007,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "bed-09",
+  "category": "Fondo",
+  "name": "Fondo 9",
+  "duration": 16.006,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "bed-10",
+  "category": "Fondo",
+  "name": "Fondo 10",
+  "duration": 16.006,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ },
+ {
+  "id": "bed-11",
+  "category": "Fondo",
+  "name": "Fondo 11",
+  "duration": 16.006,
+  "source": "Émile, synthesised by scripts/transitions.mjs"
+ }
+]

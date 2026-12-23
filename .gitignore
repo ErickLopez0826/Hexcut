@@ -1,0 +1,9 @@
+node_modules/
+out/
+dist/
+*.log
+.hexcut-cache/
+# Notas internas de trabajo: no se publican.
+privado/
+# Se genera al compilar el instalador.
+build/THIRD_PARTY_LICENSES.txt

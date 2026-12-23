@@ -1,0 +1,619 @@
+/* Miniature looping before/after demos displayed inside toolbar tooltips. */
+
+.tip-demo {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.td {
+  --td-dur: 2.2s;
+  --td-cut: 3px;
+  --td-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  width: 180px;
+  height: 48px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+}
+
+/* Subtle track baseline across the demo stage. */
+.td::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(50% - 0.5px),
+    color-mix(in srgb, var(--line) 32%, transparent) calc(50% - 0.5px),
+    color-mix(in srgb, var(--line) 32%, transparent) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+  pointer-events: none;
+}
+
+.td-clip {
+  position: absolute;
+  height: 22px;
+  top: 13px;
+  background: color-mix(in srgb, var(--video) 44%, var(--bg-2));
+  border: 1px solid color-mix(in srgb, var(--video) 82%, var(--bg-3));
+  clip-path: polygon(
+    var(--td-cut) 0, calc(100% - var(--td-cut)) 0,
+    100% var(--td-cut), 100% calc(100% - var(--td-cut)),
+    calc(100% - var(--td-cut)) 100%, var(--td-cut) 100%,
+    0 calc(100% - var(--td-cut)), 0 var(--td-cut)
+  );
+}
+
+/* Only animate while the enclosing tooltip is actually visible on hover. */
+.tip:not(:hover) .td,
+.tip:not(:hover) .td * {
+  animation: none !important;
+  animation-play-state: paused !important;
+}
+
+/* Delay animation start to align with .tip:hover > .tip-box 350ms reveal delay. */
+.tip:hover .td * {
+  animation-delay: 350ms;
+}
+
+/* ---------- 1. Split ---------- */
+.td-split-l {
+  left: 28px;
+  width: 62px;
+  border-right-width: 0;
+  clip-path: polygon(
+    var(--td-cut) 0, 100% 0, 100% 100%,
+    var(--td-cut) 100%, 0 calc(100% - var(--td-cut)), 0 var(--td-cut)
+  );
+  animation: td-split-l var(--td-dur) var(--td-ease) infinite;
+}
+
+.td-split-r {
+  left: 90px;
+  width: 62px;
+  border-left-width: 0;
+  clip-path: polygon(
+    0 0, calc(100% - var(--td-cut)) 0, 100% var(--td-cut),
+    100% calc(100% - var(--td-cut)), calc(100% - var(--td-cut)) 100%, 0 100%
+  );
+  animation: td-split-r var(--td-dur) var(--td-ease) infinite;
+}
+
+.td-blade {
+  position: absolute;
+  left: 89px;
+  top: 4px;
+  width: 2px;
+  height: 40px;
+  background: var(--accent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 70%, transparent);
+  transform-origin: top center;
+  opacity: 0;
+  transform: scaleY(0);
+  animation: td-blade var(--td-dur) var(--td-ease) infinite;
+}
+
+@keyframes td-blade {
+  0%, 16% { opacity: 0; transform: scaleY(0); }
+  22% { opacity: 1; transform: scaleY(0.15); }
+  36% { opacity: 1; transform: scaleY(1); }
+  58% { opacity: 0.7; transform: scaleY(1); }
+  68%, 100% { opacity: 0; transform: scaleY(1); }
+}
+
+@keyframes td-split-l {
+  0%, 34% { transform: translateX(0); }
+  48%, 82% { transform: translateX(-6px); }
+  94%, 100% { transform: translateX(0); }
+}
+
+@keyframes td-split-r {
+  0%, 34% { transform: translateX(0); }
+  48%, 82% { transform: translateX(6px); }
+  94%, 100% { transform: translateX(0); }
+}
+
+/* ---------- 2. Delete ---------- */
+.td-del-a { left: 16px; width: 44px; }
+.td-del-c { left: 120px; width: 44px; }
+
+.td-gap-slot {
+  position: absolute;
+  left: 64px;
+  top: 14px;
+  width: 52px;
+  height: 20px;
+  border: 1px dashed color-mix(in srgb, var(--text-dim) 45%, transparent);
+  opacity: 0;
+  animation: td-gap-slot var(--td-dur) var(--td-ease) infinite;
+}
+
+.td-del-b {
+  left: 64px;
+  width: 52px;
+  animation: td-del-b var(--td-dur) var(--td-ease) infinite;
+}
+
+@keyframes td-del-b {
+  0%, 18% {
+    opacity: 1;
+    transform: scale(1);
+    background: color-mix(in srgb, var(--video) 44%, var(--bg-2));
+    border-color: color-mix(in srgb, var(--video) 82%, var(--bg-3));
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1);
+    background: color-mix(in srgb, var(--danger) 42%, var(--bg-2));
+    border-color: var(--danger);
+  }
+  42%, 82% {
+    opacity: 0;
+    transform: scale(0.84);
+    background: color-mix(in srgb, var(--danger) 42%, var(--bg-2));
+    border-color: var(--danger);
+  }
+  94%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    background: color-mix(in srgb, var(--video) 44%, var(--bg-2));
+    border-color: color-mix(in srgb, var(--video) 82%, var(--bg-3));
+  }
+}
+
+@keyframes td-gap-slot {
+  0%, 34% { opacity: 0; }
+  46%, 82% { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+
+/* ---------- 3. Ripple Delete ---------- */
+.td-rip-a { left: 16px; width: 44px; }
+
+.td-rip-b {
+  left: 63px;
+  width: 48px;
+  animation: td-rip-b var(--td-dur) var(--td-ease) infinite;
+}
+
+.td-rip-c {
+  left: 114px;
+  width: 50px;
+  background: color-mix(in srgb, var(--image) 38%, var(--bg-2));
+  border-color: color-mix(in srgb, var(--image) 80%, var(--bg-3));
+  animation: td-rip-c var(--td-dur) var(--td-ease) infinite;
+}
+
+@keyframes td-rip-b {
+  0%, 16% {
+    opacity: 1;
+    transform: scale(1);
+    background: color-mix(in srgb, var(--video) 44%, var(--bg-2));
+    border-color: color-mix(in srgb, var(--video) 82%, var(--bg-3));
+  }
+  26% {
+    opacity: 1;
+    transform: scale(1);
+    background: color-mix(in srgb, var(--danger) 42%, var(--bg-2));
+    border-color: var(--danger);
+  }
+  38%, 84% {
+    opacity: 0;
+    transform: scale(0.8);
+    background: color-mix(in srgb, var(--danger) 42%, var(--bg-2));
+    border-color: var(--danger);
+  }
+  94%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    background: color-mix(in srgb, var(--video) 44%, var(--bg-2));
+    border-color: color-mix(in srgb, var(--video) 82%, var(--bg-3));
+  }
+}
+
+@keyframes td-rip-c {
+  0%, 38% { transform: translateX(0); }
+  56%, 84% { transform: translateX(-51px); }
+  94%, 100% { transform: translateX(0); }
+}
+
+/* ---------- 4. Duplicate ---------- */
+.td-dup-a {
+  left: 24px;
+  width: 62px;
+  z-index: 2;
+  border-color: var(--accent);
+}
+
+.td-dup-b {
+  left: 92px;
+  width: 62px;
+  z-index: 1;
+  opacity: 0;
+  transform: translateX(-68px) scale(0.92);
+  animation: td-dup-b var(--td-dur) var(--td-ease) infinite;
+}
+
+@keyframes td-dup-b {
+  0%, 22% {
+    opacity: 0;
+    transform: translateX(-68px) scale(0.92);
+    border-color: var(--accent);
+  }
+  32% {
+    opacity: 0.9;
+    transform: translateX(-34px) scale(0.97);
+    border-color: var(--accent);
+  }
+  48%, 82% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    border-color: color-mix(in srgb, var(--video) 82%, var(--bg-3));
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: translateX(0) scale(0.94);
+  }
+}
+
+/* ---------- 5. Detach Audio ---------- */
+.td-detach::before {
+  display: none;
+}
+
+.td-lane-divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24px;
+  height: 1px;
+  background: var(--line);
+}
+
+.td-det-video {
+  left: 30px;
+  top: 4px;
+  width: 120px;
+  height: 16px;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.td-det-embedded {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  height: 3px;
+  background: var(--audio);
+  opacity: 0.9;
+  animation: td-det-embedded var(--td-dur) var(--td-ease) infinite;
+}
+
+.td-det-audio {
+  left: 30px;
+  top: 28px;
+  width: 120px;
+  height: 16px;
+  z-index: 1;
+  background: color-mix(in srgb, var(--audio) 46%, var(--bg-2));
+  border-color: color-mix(in srgb, var(--audio) 88%, var(--bg-3));
+  opacity: 0;
+  transform: translateY(-24px);
+  animation: td-det-audio var(--td-dur) var(--td-ease) infinite;
+}
+
+@keyframes td-det-embedded {
+  0%, 22% { opacity: 0.9; }
+  36%, 84% { opacity: 0.14; }
+  94%, 100% { opacity: 0.9; }
+}
+
+@keyframes td-det-audio {
+  0%, 22% { opacity: 0; transform: translateY(-24px); }
+  30% { opacity: 1; transform: translateY(-16px); }
+  50%, 84% { opacity: 1; transform: translateY(0); }
+  94%, 100% { opacity: 0; transform: translateY(0); }
+}
+
+/* ---------- 6. Remove Silences ---------- */
+.td-sil-w1,
+.td-sil-w2,
+.td-sil-w3 {
+  background: color-mix(in srgb, var(--audio) 36%, var(--bg-2));
+  border-color: color-mix(in srgb, var(--audio) 80%, var(--bg-3));
+  display: flex;
+  align-items: center;
+}
+
+.td-sil-w1 { left: 12px; width: 36px; }
+.td-sil-w2 {
+  left: 70px;
+  width: 34px;
+  animation: td-sil-w2 var(--td-dur) var(--td-ease) infinite;
+}
+.td-sil-w3 {
+  left: 126px;
+  width: 36px;
+  animation: td-sil-w3 var(--td-dur) var(--td-ease) infinite;
+}
+
+.td-bars {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 3px;
+}
+
+.td-bar {
+  width: 2px;
+  background: color-mix(in srgb, var(--audio) 75%, var(--text));
+  border-radius: 1px;
+}
+
+.td-sil-flat {
+  position: absolute;
+  top: 13px;
+  height: 22px;
+  width: 22px;
+  background: color-mix(in srgb, var(--audio) 14%, var(--bg-1));
+  border-top: 1px solid color-mix(in srgb, var(--audio) 35%, var(--line));
+  border-bottom: 1px solid color-mix(in srgb, var(--audio) 35%, var(--line));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center;
+  animation: td-sil-flat var(--td-dur) var(--td-ease) infinite;
+}
+
+.td-sil-f1 { left: 48px; }
+.td-sil-f2 { left: 104px; }
+
+.td-flat-line {
+  width: 100%;
+  height: 1.5px;
+  background: color-mix(in srgb, var(--text-dim) 55%, transparent);
+}
+
+@keyframes td-sil-flat {
+  0%, 18% {
+    opacity: 1;
+    transform: scaleX(1);
+    background: color-mix(in srgb, var(--audio) 14%, var(--bg-1));
+  }
+  26% {
+    opacity: 1;
+    transform: scaleX(1);
+    background: color-mix(in srgb, var(--danger) 35%, var(--bg-1));
+  }
+  38%, 84% {
+    opacity: 0;
+    transform: scaleX(0);
+    background: color-mix(in srgb, var(--danger) 35%, var(--bg-1));
+  }
+  94%, 100% {
+    opacity: 1;
+    transform: scaleX(1);
+    background: color-mix(in srgb, var(--audio) 14%, var(--bg-1));
+  }
+}
+
+@keyframes td-sil-w2 {
+  0%, 36% { transform: translateX(0); }
+  54%, 84% { transform: translateX(-21px); }
+  94%, 100% { transform: translateX(0); }
+}
+
+@keyframes td-sil-w3 {
+  0%, 36% { transform: translateX(0); }
+  54%, 84% { transform: translateX(-42px); }
+  94%, 100% { transform: translateX(0); }
+}
+
+/* ---------- 7. Split Scenes ---------- */
+.td-sc-1 {
+  left: 24px;
+  width: 44px;
+  background: color-mix(in srgb, var(--video) 48%, var(--bg-2));
+  border-color: color-mix(in srgb, var(--video) 85%, var(--bg-3));
+  border-right-width: 0;
+  clip-path: polygon(
+    var(--td-cut) 0, 100% 0, 100% 100%,
+    var(--td-cut) 100%, 0 calc(100% - var(--td-cut)), 0 var(--td-cut)
+  );
+  animation: td-sc-1 var(--td-dur) var(--td-ease) infinite;
+}
+
+.td-sc-2 {
+  left: 68px;
+  width: 44px;
+  background: color-mix(in srgb, var(--image) 44%, var(--bg-2));
+  border-color: color-mix(in srgb, var(--image) 85%, var(--bg-3));
+  border-left-width: 0;
+  border-right-width: 0;
+  clip-path: none;
+}
+
+.td-sc-3 {
+  left: 112px;
+  width: 44px;
+  background: color-mix(in srgb, var(--title) 42%, var(--bg-2));
+  border-color: color-mix(in srgb, var(--title) 85%, var(--bg-3));
+  border-left-width: 0;
+  clip-path: polygon(
+    0 0, calc(100% - var(--td-cut)) 0, 100% var(--td-cut),
+    100% calc(100% - var(--td-cut)), calc(100% - var(--td-cut)) 100%, 0 100%
+  );
+  animation: td-sc-3 var(--td-dur) var(--td-ease) infinite;
+}
+
+.td-sc-blade {
+  position: absolute;
+  top: 6px;
+  width: 2px;
+  height: 36px;
+  background: var(--accent);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--accent) 65%, transparent);
+  transform-origin: top center;
+  opacity: 0;
+  transform: scaleY(0);
+  animation: td-blade var(--td-dur) var(--td-ease) infinite;
+}
+
+.td-sc-blade-1 { left: 67px; }
+.td-sc-blade-2 { left: 111px; }
+
+@keyframes td-sc-1 {
+  0%, 34% { transform: translateX(0); }
+  48%, 82% { transform: translateX(-7px); }
+  94%, 100% { transform: translateX(0); }
+}
+
+@keyframes td-sc-3 {
+  0%, 34% { transform: translateX(0); }
+  48%, 82% { transform: translateX(7px); }
+  94%, 100% { transform: translateX(0); }
+}
+
+/* ---------- 8. Marker ---------- */
+.td-marker::before {
+  display: none;
+}
+
+.td-ruler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 15px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 17px,
+      color-mix(in srgb, var(--text-dim) 40%, transparent) 17px,
+      color-mix(in srgb, var(--text-dim) 40%, transparent) 18px
+    ),
+    var(--bg-1);
+  border-bottom: 1px solid var(--line);
+}
+
+.td-mk-clip {
+  top: 22px;
+  left: 20px;
+  width: 140px;
+  height: 18px;
+}
+
+.td-mk-line {
+  position: absolute;
+  left: 90px;
+  top: 15px;
+  bottom: 2px;
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: color-mix(in srgb, var(--accent) 75%, transparent);
+}
+
+.td-mk-hex {
+  position: absolute;
+  left: 90px;
+  top: 3px;
+  width: 11px;
+  height: 10px;
+  margin-left: -5.5px;
+  background: var(--title);
+  opacity: 0;
+  transform: translateY(-14px) scale(0.75);
+  animation: td-mk-hex var(--td-dur) var(--td-ease) infinite;
+}
+
+@keyframes td-mk-hex {
+  0%, 20% { opacity: 0; transform: translateY(-14px) scale(0.75); }
+  36% { opacity: 1; transform: translateY(1px) scale(1.14); }
+  44%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+  94%, 100% { opacity: 0; transform: translateY(-4px) scale(0.85); }
+}
+
+/* ---------- 9. Snap ---------- */
+.td-sn-a {
+  left: 18px;
+  width: 56px;
+}
+
+.td-sn-b {
+  left: 116px;
+  width: 48px;
+  background: color-mix(in srgb, var(--image) 40%, var(--bg-2));
+  border-color: color-mix(in srgb, var(--image) 82%, var(--bg-3));
+  animation: td-sn-b var(--td-dur) linear infinite;
+}
+
+.td-sn-guide {
+  position: absolute;
+  left: 73.5px;
+  top: 4px;
+  bottom: 4px;
+  width: 1.5px;
+  background: var(--title);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--title) 75%, transparent);
+  opacity: 0;
+  transform: scaleY(0.4);
+  animation: td-sn-guide var(--td-dur) var(--td-ease) infinite;
+}
+
+@keyframes td-sn-b {
+  0%, 14% { transform: translateX(0); }
+  43% { transform: translateX(-27px); }
+  48%, 84% { transform: translateX(-42px); }
+  94%, 100% { transform: translateX(0); }
+}
+
+@keyframes td-sn-guide {
+  0%, 45% { opacity: 0; transform: scaleY(0.4); }
+  50% { opacity: 1; transform: scaleY(1); }
+  78% { opacity: 0.8; transform: scaleY(1); }
+  88%, 100% { opacity: 0; transform: scaleY(0.6); }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .td,
+  .td * {
+    animation: none !important;
+  }
+
+  /* Show the clear result state statically when motion is reduced. */
+  .td-split-l { transform: translateX(-6px); }
+  .td-split-r { transform: translateX(6px); }
+  .td-blade { opacity: 0.85; transform: scaleY(1); }
+
+  .td-del-b { opacity: 0; }
+  .td-gap-slot { opacity: 1; }
+
+  .td-rip-b { opacity: 0; }
+  .td-rip-c { transform: translateX(-51px); }
+
+  .td-dup-b { opacity: 1; transform: none; }
+
+  .td-det-embedded { opacity: 0.14; }
+  .td-det-audio { opacity: 1; transform: none; }
+
+  .td-sil-flat { opacity: 0; transform: scaleX(0); }
+  .td-sil-w2 { transform: translateX(-21px); }
+  .td-sil-w3 { transform: translateX(-42px); }
+
+  .td-sc-1 { transform: translateX(-7px); }
+  .td-sc-3 { transform: translateX(7px); }
+
+  .td-mk-hex { opacity: 1; transform: none; }
+
+  .td-sn-b { transform: translateX(-42px); }
+  .td-sn-guide { opacity: 0.9; transform: scaleY(1); }
+}

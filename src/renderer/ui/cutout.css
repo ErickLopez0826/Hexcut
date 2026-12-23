@@ -1,0 +1,27 @@
+.cutout {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cutout-run {
+  justify-content: center;
+}
+
+.cutout-quality {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cutout-quality > span {
+  margin-right: auto;
+  color: var(--text-dim);
+}
+
+.cutout-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-dim);
+}

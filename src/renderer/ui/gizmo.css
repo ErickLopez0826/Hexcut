@@ -1,0 +1,12 @@
+.gizmo { position: absolute; z-index: 5; touch-action: none; }
+.gizmo-box { position: absolute; border: 1.5px solid var(--accent); cursor: move; animation: gizmo-in var(--med) var(--ease); }
+.gizmo-handle { position: absolute; width: 13px; height: 12px; background: var(--accent); transition: scale var(--fast) var(--ease); }
+.gizmo-handle:hover { scale: 1.35; }
+.gizmo-handle.nw { left: -7px; top: -6px; cursor: nwse-resize; }
+.gizmo-handle.ne { right: -7px; top: -6px; cursor: nesw-resize; }
+.gizmo-handle.sw { left: -7px; bottom: -6px; cursor: nesw-resize; }
+.gizmo-handle.se { right: -7px; bottom: -6px; cursor: nwse-resize; }
+.gizmo-guide { position: absolute; background: var(--title); pointer-events: none; }
+.gizmo-guide.vertical { left: 50%; top: 0; bottom: 0; width: 1px; }
+.gizmo-guide.horizontal { top: 50%; left: 0; right: 0; height: 1px; }
+@keyframes gizmo-in { from { opacity: 0; scale: 1.04; } to { opacity: 1; scale: 1; } }

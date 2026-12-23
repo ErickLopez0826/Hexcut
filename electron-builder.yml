@@ -1,0 +1,35 @@
+appId: com.hexcut.editor
+productName: Hexcut
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  # Del motor del quitafondos solo se usa la versión de Windows de 64 bits.
+  - "!**/node_modules/onnxruntime-node/bin/napi-v6/{darwin,linux}/**"
+  - "!**/node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**"
+  - "!**/node_modules/onnxruntime-web/**"
+asarUnpack:
+  - "**/node_modules/onnxruntime-node/**"
+extraResources:
+  # El puente MCP se ejecuta fuera del paquete comprimido.
+  - from: mcp/stdio.mjs
+    to: mcp/stdio.mjs
+  - from: resources/sounds
+    to: sounds
+  - from: LICENSE
+    to: LICENSE.txt
+  - from: build/THIRD_PARTY_LICENSES.txt
+    to: THIRD_PARTY_LICENSES.txt
+win:
+  icon: build/icon.png
+  target: nsis
+nsis:
+  # Nombre fijo: así el enlace de descarga del README siempre apunta a la última versión.
+  artifactName: Hexcut-Setup.${ext}
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  shortcutName: Hexcut
+publish: null

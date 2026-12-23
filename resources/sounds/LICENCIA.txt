@@ -1,0 +1,4 @@
+Efectos de sonido publicados bajo CC0 1.0 (dominio público).
+Origen: https://github.com/EvolveCut/evolvecut-packs
+Fuentes: Kenney, Interface Sounds; Kenney, Sci-fi Sounds; Kenney, Digital Audio; Émile, synthesised by scripts/transitions.mjs; rubberduck, Breaking, falling & hit; Kenney, UI Audio
+https://creativecommons.org/publicdomain/zero/1.0/

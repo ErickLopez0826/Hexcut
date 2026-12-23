@@ -1,0 +1,245 @@
+{
+  "es-en": {
+    "end": 0,
+    "start": 65000,
+    "tokenizer": {
+      "file": "es-en.tokenizer.json",
+      "url": "https://huggingface.co/Xenova/opus-mt-es-en/resolve/eadfd7c658a9d8929ac3b8e996b68a68e2c7d480/tokenizer.json",
+      "size": 6262682,
+      "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3"
+    },
+    "encoder": {
+      "file": "es-en.encoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-es-en/resolve/eadfd7c658a9d8929ac3b8e996b68a68e2c7d480/onnx/encoder_model_quantized.onnx",
+      "size": 52899742,
+      "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18"
+    },
+    "decoder": {
+      "file": "es-en.decoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-es-en/resolve/eadfd7c658a9d8929ac3b8e996b68a68e2c7d480/onnx/decoder_model_quantized.onnx",
+      "size": 59842102,
+      "sha256": "d518f1f0041b2831f0aeb5a087cf899742cd9d4b574f6b98ad9f816b8c06925b"
+    }
+  },
+  "en-es": {
+    "end": 0,
+    "start": 65000,
+    "tokenizer": {
+      "file": "en-es.tokenizer.json",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-es/resolve/4b002a4c7edd54a7ced58877258b87f7efd3f892/tokenizer.json",
+      "size": 6262682,
+      "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3"
+    },
+    "encoder": {
+      "file": "en-es.encoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-es/resolve/4b002a4c7edd54a7ced58877258b87f7efd3f892/onnx/encoder_model_quantized.onnx",
+      "size": 52899742,
+      "sha256": "03434edd1147e6c49e22066e9dc5888235e99cc35a6711d1c4ea5b06455d5da9"
+    },
+    "decoder": {
+      "file": "en-es.decoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-es/resolve/4b002a4c7edd54a7ced58877258b87f7efd3f892/onnx/decoder_model_quantized.onnx",
+      "size": 59842102,
+      "sha256": "2b45074cc819f1d901e40510d7bc0781d99327d16c7eca04518c4ee0c3d6ba10"
+    }
+  },
+  "fr-en": {
+    "end": 0,
+    "start": 59513,
+    "tokenizer": {
+      "file": "fr-en.tokenizer.json",
+      "url": "https://huggingface.co/Xenova/opus-mt-fr-en/resolve/6b166a182780e118c997879d0ad5be4b53671644/tokenizer.json",
+      "size": 5637839,
+      "sha256": "8391785c1a2139e7af4678571ccd8dc654ecbb72e4be186940f65d7c604f0246"
+    },
+    "encoder": {
+      "file": "fr-en.encoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-fr-en/resolve/6b166a182780e118c997879d0ad5be4b53671644/onnx/encoder_model_quantized.onnx",
+      "size": 50090398,
+      "sha256": "e727cb26ac6bf816394c49671af69c9ae5798868fed1e40849872415dffc1772"
+    },
+    "decoder": {
+      "file": "fr-en.decoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-fr-en/resolve/6b166a182780e118c997879d0ad5be4b53671644/onnx/decoder_model_quantized.onnx",
+      "size": 57010810,
+      "sha256": "8c5a0c5d113a1c4c5ae46e014aacf770f3bff2109fe8b74ead6aae5c5f408ffc"
+    }
+  },
+  "en-fr": {
+    "end": 0,
+    "start": 59513,
+    "tokenizer": {
+      "file": "en-fr.tokenizer.json",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-fr/resolve/28726206f80896b90035bd99cccd5cc1e151f916/tokenizer.json",
+      "size": 5637839,
+      "sha256": "8391785c1a2139e7af4678571ccd8dc654ecbb72e4be186940f65d7c604f0246"
+    },
+    "encoder": {
+      "file": "en-fr.encoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-fr/resolve/28726206f80896b90035bd99cccd5cc1e151f916/onnx/encoder_model_quantized.onnx",
+      "size": 50090398,
+      "sha256": "0a81bdba62f53223740a8c6c6f58e716eba8ea1f92dfa569caf27ed5e3b6a0f7"
+    },
+    "decoder": {
+      "file": "en-fr.decoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-fr/resolve/28726206f80896b90035bd99cccd5cc1e151f916/onnx/decoder_model_quantized.onnx",
+      "size": 57010810,
+      "sha256": "bdacc5f38e4d2b805a2fc9f38cf43844cdea56666e735137dbacf2a54a785257"
+    }
+  },
+  "de-en": {
+    "end": 0,
+    "start": 58100,
+    "tokenizer": {
+      "file": "de-en.tokenizer.json",
+      "url": "https://huggingface.co/Xenova/opus-mt-de-en/resolve/399dfd68706739fffd503f876093e455ae268a06/tokenizer.json",
+      "size": 5498450,
+      "sha256": "8e0fcf45621ea87fa680c7f9969c37a7f819c1f4c7658a2e6e0879b866a14b17"
+    },
+    "encoder": {
+      "file": "de-en.encoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-de-en/resolve/399dfd68706739fffd503f876093e455ae268a06/onnx/encoder_model_quantized.onnx",
+      "size": 49366942,
+      "sha256": "4cedda8f8c89b72a42b3c6cd1e7a27f2de24457093e3bf80cb3e46829641fcd8"
+    },
+    "decoder": {
+      "file": "de-en.decoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-de-en/resolve/399dfd68706739fffd503f876093e455ae268a06/onnx/decoder_model_quantized.onnx",
+      "size": 56281702,
+      "sha256": "e44c1c4b50e8f51e49d4d5e54a9af1550dc74763d4023644a38af62611e6efc9"
+    }
+  },
+  "en-de": {
+    "end": 0,
+    "start": 58100,
+    "tokenizer": {
+      "file": "en-de.tokenizer.json",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-de/resolve/1ca130c44c4c5441ef16d48aae521a424ab644f7/tokenizer.json",
+      "size": 5498450,
+      "sha256": "8e0fcf45621ea87fa680c7f9969c37a7f819c1f4c7658a2e6e0879b866a14b17"
+    },
+    "encoder": {
+      "file": "en-de.encoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-de/resolve/1ca130c44c4c5441ef16d48aae521a424ab644f7/onnx/encoder_model_quantized.onnx",
+      "size": 49366942,
+      "sha256": "15834b45fabd2dfb8c6c029b3ca3e7289aeefd90ece798ce42bcf548d1bd3b8d"
+    },
+    "decoder": {
+      "file": "en-de.decoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-de/resolve/1ca130c44c4c5441ef16d48aae521a424ab644f7/onnx/decoder_model_quantized.onnx",
+      "size": 56281702,
+      "sha256": "75ef79aa9bde9e3dce9ca584c29507be5f464973f6c600c89ff419bc8de29ebc"
+    }
+  },
+  "it-en": {
+    "end": 0,
+    "start": 80378,
+    "tokenizer": {
+      "file": "it-en.tokenizer.json",
+      "url": "https://huggingface.co/Xenova/opus-mt-it-en/resolve/fd0b89b9c052adc1f2f64152f555aa17353728be/tokenizer.json",
+      "size": 7942314,
+      "sha256": "c19e1dac8287ec5c5d47a0d81be5e0fd11755666b996c764ef4d13bb8117e3a2"
+    },
+    "encoder": {
+      "file": "it-en.encoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-it-en/resolve/fd0b89b9c052adc1f2f64152f555aa17353728be/onnx/encoder_model_quantized.onnx",
+      "size": 60773278,
+      "sha256": "a025d2d85c90da23880116b67175e43e71921d8d2bf446b9f1eacdc86015aa4c"
+    },
+    "decoder": {
+      "file": "it-en.decoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-it-en/resolve/fd0b89b9c052adc1f2f64152f555aa17353728be/onnx/decoder_model_quantized.onnx",
+      "size": 67777150,
+      "sha256": "203bac7b98e438e65e1ddfcbec254ffb6811e6a8f4f71e93517ca9550323bf6e"
+    }
+  },
+  "en-it": {
+    "end": 0,
+    "start": 80034,
+    "tokenizer": {
+      "file": "en-it.tokenizer.json",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-it/resolve/075406e3c8c2c30634d4a1bd8f00c21d9e162011/tokenizer.json",
+      "size": 7904597,
+      "sha256": "fb93411d5198eb85753bbd68e9ac24ccb42071003214851b2f37c81f2ea50416"
+    },
+    "encoder": {
+      "file": "en-it.encoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-it/resolve/075406e3c8c2c30634d4a1bd8f00c21d9e162011/onnx/encoder_model_quantized.onnx",
+      "size": 60597150,
+      "sha256": "b51c5110c7ba356ef01ee400d427afe162e657de1d7a2e9a40deedd811b49e6f"
+    },
+    "decoder": {
+      "file": "en-it.decoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-it/resolve/075406e3c8c2c30634d4a1bd8f00c21d9e162011/onnx/decoder_model_quantized.onnx",
+      "size": 67599646,
+      "sha256": "d5c77fd7f60eebdf81d3f6f6fecd8e6804529cbcbecc2bb742fd60f225e2cf3e"
+    }
+  },
+  "pt-en": {
+    "end": 0,
+    "start": 65000,
+    "tokenizer": {
+      "file": "ROMANCE-en.tokenizer.json",
+      "url": "https://huggingface.co/Xenova/opus-mt-ROMANCE-en/resolve/f60feaabe8bb435a5871e7702b25f53a01e770f8/tokenizer.json",
+      "size": 6120151,
+      "sha256": "34979cc78f4dfa92f7b39ad8f0d4068dc7d1be61940f09db5ac77818e013bd99"
+    },
+    "encoder": {
+      "file": "ROMANCE-en.encoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-ROMANCE-en/resolve/f60feaabe8bb435a5871e7702b25f53a01e770f8/onnx/encoder_model_quantized.onnx",
+      "size": 52899741,
+      "sha256": "13750ba31ee80c88f6bbb28aa03320674c50394efb95f791d5c4f5c8894232bf"
+    },
+    "decoder": {
+      "file": "ROMANCE-en.decoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-ROMANCE-en/resolve/f60feaabe8bb435a5871e7702b25f53a01e770f8/onnx/decoder_model_quantized.onnx",
+      "size": 59842101,
+      "sha256": "955cc7be5a942ddef39e9721b7abd888837f41ba65983a86eb428b1bbf23e05c"
+    }
+  },
+  "en-pt": {
+    "end": 0,
+    "start": 65000,
+    "prefix": ">>pt<<",
+    "tokenizer": {
+      "file": "en-ROMANCE.tokenizer.json",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-ROMANCE/resolve/9d2ba69ac80c8e8453c3d9a1e2323a0e7b8ca3cd/tokenizer.json",
+      "size": 6117691,
+      "sha256": "31cabbd7e3857f21bcde266b0e84585ef3282133acce42d3765e8f31cb5f4040"
+    },
+    "encoder": {
+      "file": "en-ROMANCE.encoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-ROMANCE/resolve/9d2ba69ac80c8e8453c3d9a1e2323a0e7b8ca3cd/onnx/encoder_model_quantized.onnx",
+      "size": 52899742,
+      "sha256": "b4ddfd9338ba3d7c6b9c2d1410ed94fb7e06741226918cef6148031101bbd019"
+    },
+    "decoder": {
+      "file": "en-ROMANCE.decoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-en-ROMANCE/resolve/9d2ba69ac80c8e8453c3d9a1e2323a0e7b8ca3cd/onnx/decoder_model_quantized.onnx",
+      "size": 59842102,
+      "sha256": "ec98bfea479f392987bc0eb5696dbf9b042556144c9da249688b54b462a068bc"
+    }
+  },
+  "ja-en": {
+    "end": 0,
+    "start": 60715,
+    "tokenizer": {
+      "file": "ja-en.tokenizer.json",
+      "url": "https://huggingface.co/Xenova/opus-mt-ja-en/resolve/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/tokenizer.json",
+      "size": 5991485,
+      "sha256": "770ff2855437cf44f1f110550c5a9dca773253a167aeac36076b2073d259aa3b"
+    },
+    "encoder": {
+      "file": "ja-en.encoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-ja-en/resolve/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/onnx/encoder_model_quantized.onnx",
+      "size": 50705822,
+      "sha256": "345262b16bcdda1468b0f3380c112b7ce79f731176b4b1d21f6edd5b2ae0d25c"
+    },
+    "decoder": {
+      "file": "ja-en.decoder.onnx",
+      "url": "https://huggingface.co/Xenova/opus-mt-ja-en/resolve/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/onnx/decoder_model_quantized.onnx",
+      "size": 57631042,
+      "sha256": "ec639efdbb8dd9a5c458ab3aeeaee34402b21200eb9c24a95a32a16f0bb22d66"
+    }
+  }
+}

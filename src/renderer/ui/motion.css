@@ -1,0 +1,349 @@
+/* Motion inspector section and preview motion path overlay. Uses only variables from theme.css. */
+
+/* ---------- Inspector: MotionSection ---------- */
+
+.motion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.motion-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.motion-dur-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.motion-dur-row > label {
+  color: var(--text-dim);
+  font-size: 12px;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.motion-num {
+  --cut: var(--cut-sm);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  min-width: 0;
+  background: var(--bg-0);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.motion-num:hover {
+  box-shadow: inset 0 0 0 1px var(--text-dim);
+}
+
+.motion-num:focus-within {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.motion-num > input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: right;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+.motion-num > input:focus {
+  border-color: transparent;
+  outline: none;
+}
+
+.motion-num-unit {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+.motion-primary {
+  width: 100%;
+  justify-content: center;
+}
+
+.motion-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.motion-point {
+  --cut: var(--cut-sm);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 5px;
+  min-width: 0;
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: background var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+
+.motion-point.is-active {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.motion-point-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  padding: 2px 2px 2px 1px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color var(--fast) var(--ease);
+}
+
+.motion-point-jump:hover {
+  color: var(--accent);
+}
+
+.motion-point-badge {
+  width: 20px;
+  height: 18px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg-3);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.motion-point.is-active .motion-point-badge {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.motion-point-time {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-width: 40px;
+  text-align: left;
+}
+
+.hc-select.motion-point-easing {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px 0 7px;
+  gap: 4px;
+  font-size: 11.5px;
+}
+
+.motion-point-end {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: right;
+  padding-right: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.motion-point-remove {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--text-dim);
+  margin-left: auto;
+}
+
+.motion-pose-box {
+  --cut: var(--cut-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: var(--bg-2);
+}
+
+.motion-pose-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.motion-pose-head > strong {
+  color: var(--text);
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.motion-pose-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.motion-pose-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.motion-pose-cell > label {
+  font-size: 11px;
+  color: var(--text-dim);
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.motion-pose-cell .motion-num {
+  height: 26px;
+  padding: 0 7px;
+}
+
+.motion-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.motion-actions .btn {
+  width: 100%;
+  justify-content: center;
+  height: 28px;
+  font-size: 12px;
+}
+
+/* ---------- Preview overlay: MotionPath ---------- */
+
+.motion-path {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.motion-path-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.motion-path-casing {
+  fill: none;
+  stroke: var(--bg-0);
+  stroke-opacity: 0.72;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motion-path-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motion-path-line.is-hold {
+  stroke-dasharray: 4 4;
+  stroke-opacity: 0.75;
+}
+
+.motion-path-dot {
+  fill: var(--accent);
+  fill-opacity: 0.75;
+  stroke: var(--bg-0);
+  stroke-opacity: 0.65;
+  stroke-width: 0.8;
+}
+
+.motion-handle {
+  position: absolute;
+  width: 24px;
+  height: 21px;
+  padding: 1.5px;
+  border: 0;
+  display: grid;
+  place-items: stretch;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  pointer-events: auto;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+  transition: transform var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.motion-handle:hover {
+  transform: translate(-50%, -50%) scale(1.16);
+  z-index: 3;
+}
+
+.motion-handle.is-active {
+  z-index: 4;
+}
+
+.motion-handle.is-dragging {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.12);
+  z-index: 5;
+}
+
+.motion-handle.is-locked {
+  cursor: pointer;
+  background: var(--text-dim);
+}
+
+.motion-handle-inner {
+  display: grid;
+  place-items: center;
+  background: var(--bg-1);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.motion-handle.is-active .motion-handle-inner {
+  background: var(--accent);
+  color: var(--accent-ink);
+}

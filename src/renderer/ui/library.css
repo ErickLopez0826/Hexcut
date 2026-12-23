@@ -1,0 +1,738 @@
+/* Left library panel styles. Uses only variables from theme.css. */
+
+.library .panel-tabs {
+  gap: 2px;
+  padding: 5px;
+}
+
+.library .panel-tabs .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  height: auto;
+  padding: 5px 2px;
+  font-size: 10px;
+  line-height: 1.1;
+}
+
+/* Que "Transiciones" quepa entera con el ancho por defecto. */
+.library .panel-tabs .btn:has(.lib-tab-label) { flex: 1 1 auto; padding-inline: 0; letter-spacing: -0.01em; }
+
+.lib-tab-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-tab-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lib-wide {
+  width: 100%;
+}
+
+/* ---------- Shared catalog controls ---------- */
+
+.lib-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lib-search-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.lib-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.lib-search-icon {
+  position: absolute;
+  left: 9px;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+.lib-search-input {
+  padding-left: 28px !important;
+  padding-right: 28px !important;
+  height: 30px;
+  font-size: 12px;
+  user-select: text;
+}
+
+.lib-search-clear {
+  position: absolute;
+  right: 3px;
+  width: 24px !important;
+  height: 24px !important;
+  color: var(--text-dim);
+}
+
+.lib-fav-filter {
+  --cut: var(--cut-sm);
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: var(--bg-2);
+  color: var(--text-dim);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+  transition:
+    background var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform var(--fast) var(--ease);
+}
+
+.lib-fav-filter:hover {
+  background: var(--bg-3);
+  color: var(--text);
+}
+
+.lib-fav-filter:active {
+  transform: scale(0.95);
+}
+
+.lib-fav-filter.active {
+  background: color-mix(in srgb, var(--title) 16%, var(--bg-2));
+  color: var(--title);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--title) 55%, transparent);
+}
+
+.lib-fav-filter.active:hover {
+  background: color-mix(in srgb, var(--title) 24%, var(--bg-2));
+}
+
+.lib-fav-filter:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.lib-category-select {
+  height: 28px;
+  font-size: 12px;
+}
+
+.lib-count-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 12px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.lib-empty-btn {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+/* ---------- Adaptive catalog grid & cards ---------- */
+
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+
+.lib-card {
+  --cut: var(--cut-sm);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-2);
+  border: 1px solid transparent;
+  cursor: pointer;
+  overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: 108px 92px;
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.lib-card:hover {
+  background: var(--bg-3);
+  transform: translateY(-1px);
+}
+
+.lib-card:active {
+  transform: scale(0.97);
+}
+
+.lib-card.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.lib-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-0);
+  overflow: hidden;
+}
+
+.lib-thumb canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.lib-thumb-sheet { width: 100%; height: 100%; }
+.lib-thumb-sheet + canvas { position: absolute; inset: 0; }
+
+.lib-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--bg-0), var(--bg-2));
+}
+
+.lib-card-name {
+  padding: 5px 7px;
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lib-card.active .lib-card-name {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lib-fav-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-dim);
+  background: rgba(14, 16, 20, 0.78);
+  opacity: 0;
+  transition: opacity var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.lib-card:hover .lib-fav-btn,
+.lib-card:focus-within .lib-fav-btn,
+.lib-fav-btn.active {
+  opacity: 1;
+}
+
+.lib-fav-btn:hover {
+  color: var(--title);
+  background: rgba(14, 16, 20, 0.94);
+  transform: scale(1.1);
+}
+
+.lib-fav-btn.active {
+  color: var(--title);
+}
+
+.lib-anim-dot {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.lib-sentinel {
+  height: 1px;
+  width: 100%;
+}
+
+/* ---------- Active filter / effects panel ---------- */
+
+.lib-active-panel {
+  --cut: var(--cut-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+.lib-active-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lib-active-title {
+  font-size: 12px;
+  color: var(--text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-mini-btn {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.lib-slider-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.lib-slider-row label {
+  color: var(--text-dim);
+}
+
+.lib-slider-row output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.lib-effect-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lib-effect-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.lib-effect-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.lib-effect-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.lib-effect-item-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-effect-remove {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* ---------- Text presets ---------- */
+
+.text-preview {
+  position: relative;
+  height: 60px;
+  background: radial-gradient(circle at 50% 45%, #1c222d, var(--bg-0) 80%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  overflow: hidden;
+}
+
+.text-preview-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.text-preview-sample {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+/* ---------- Animations section ---------- */
+
+.lib-anim-panel {
+  --cut: var(--cut-sm);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.lib-anim-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--fast) var(--ease);
+}
+
+.lib-anim-header:hover {
+  background: var(--bg-3);
+}
+
+.lib-anim-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lib-anim-summary {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.lib-anim-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 9px 9px;
+}
+
+.lib-slot-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.lib-slot-btn {
+  height: 26px;
+  font-size: 11px;
+  padding: 0 6px;
+  position: relative;
+}
+
+.lib-slot-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+}
+
+.lib-anim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 5px;
+}
+
+.lib-anim-btn {
+  --cut: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 4px;
+  border: 1px solid transparent;
+  background: var(--bg-1);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.lib-anim-btn:hover {
+  background: var(--bg-3);
+}
+
+.lib-anim-btn:active {
+  transform: scale(0.95);
+}
+
+.lib-anim-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.lib-anim-stage {
+  width: 100%;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg-0);
+}
+
+.lib-anim-glyph {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.lib-anim-btn.active .lib-anim-glyph,
+.lib-anim-btn.active .lib-anim-label {
+  color: var(--accent);
+}
+
+.lib-anim-label {
+  max-width: 100%;
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hover micro-animations for every entrance and loop */
+
+.lib-anim-btn:hover .anim-demo-fade { animation: anim-fade 1s var(--ease) infinite; }
+@keyframes anim-fade {
+  0%, 10% { opacity: 0; }
+  65%, 100% { opacity: 1; }
+}
+
+.lib-anim-btn:hover .anim-demo-rise { animation: anim-rise 1s var(--ease) infinite; }
+@keyframes anim-rise {
+  0% { opacity: 0; transform: translateY(10px); }
+  65%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+.lib-anim-btn:hover .anim-demo-drop { animation: anim-drop 1s var(--ease) infinite; }
+@keyframes anim-drop {
+  0% { opacity: 0; transform: translateY(-10px); }
+  65%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+.lib-anim-btn:hover .anim-demo-from-left { animation: anim-from-left 1s var(--ease) infinite; }
+@keyframes anim-from-left {
+  0% { opacity: 0; transform: translateX(-18px); }
+  65%, 100% { opacity: 1; transform: translateX(0); }
+}
+
+.lib-anim-btn:hover .anim-demo-from-right { animation: anim-from-right 1s var(--ease) infinite; }
+@keyframes anim-from-right {
+  0% { opacity: 0; transform: translateX(18px); }
+  65%, 100% { opacity: 1; transform: translateX(0); }
+}
+
+.lib-anim-btn:hover .anim-demo-zoom-in { animation: anim-zoom-in 1s var(--ease) infinite; }
+@keyframes anim-zoom-in {
+  0% { opacity: 0; transform: scale(0.35); }
+  65%, 100% { opacity: 1; transform: scale(1); }
+}
+
+.lib-anim-btn:hover .anim-demo-zoom-out { animation: anim-zoom-out 1s var(--ease) infinite; }
+@keyframes anim-zoom-out {
+  0% { opacity: 0; transform: scale(1.65); }
+  65%, 100% { opacity: 1; transform: scale(1); }
+}
+
+.lib-anim-btn:hover .anim-demo-pop { animation: anim-pop 1s var(--ease) infinite; }
+@keyframes anim-pop {
+  0% { opacity: 0; transform: scale(0.2); }
+  50% { opacity: 1; transform: scale(1.24); }
+  75%, 100% { opacity: 1; transform: scale(1); }
+}
+
+.lib-anim-btn:hover .anim-demo-bounce { animation: anim-bounce 1s linear infinite; }
+@keyframes anim-bounce {
+  0% { opacity: 0; transform: translateY(-12px); }
+  40% { opacity: 1; transform: translateY(0); }
+  58% { transform: translateY(-6px); }
+  74% { transform: translateY(0); }
+  86% { transform: translateY(-2px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.lib-anim-btn:hover .anim-demo-spin { animation: anim-spin 1s var(--ease) infinite; }
+@keyframes anim-spin {
+  0% { opacity: 0; transform: rotate(-180deg) scale(0.4); }
+  65%, 100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+.lib-anim-btn:hover .anim-demo-swing { animation: anim-swing 1s ease-in-out infinite; }
+@keyframes anim-swing {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(18deg); }
+  45% { transform: rotate(-14deg); }
+  68% { transform: rotate(8deg); }
+  85%, 100% { transform: rotate(0deg); }
+}
+
+.lib-anim-btn:hover .anim-demo-typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 1px solid var(--accent);
+  animation: anim-typewriter 1.1s steps(3, end) infinite;
+}
+@keyframes anim-typewriter {
+  0% { width: 0; }
+  75%, 100% { width: 24px; }
+}
+
+.lib-anim-btn:hover .anim-demo-words { animation: anim-words 1.1s steps(2, end) infinite; }
+@keyframes anim-words {
+  0% { clip-path: inset(0 100% 0 0); }
+  50% { clip-path: inset(0 45% 0 0); }
+  80%, 100% { clip-path: inset(0 0 0 0); }
+}
+
+.lib-anim-btn:hover .anim-demo-pulse { animation: anim-pulse 0.9s ease-in-out infinite; }
+@keyframes anim-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+.lib-anim-btn:hover .anim-demo-float { animation: anim-float 1.1s ease-in-out infinite; }
+@keyframes anim-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.lib-anim-btn:hover .anim-demo-shake { animation: anim-shake 0.36s linear infinite; }
+@keyframes anim-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+}
+
+.lib-anim-btn:hover .anim-demo-wiggle { animation: anim-wiggle 0.7s ease-in-out infinite; }
+@keyframes anim-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+.lib-anim-btn:hover .anim-demo-blink { animation: anim-blink 0.8s steps(2, end) infinite; }
+@keyframes anim-blink {
+  0%, 55% { opacity: 1; }
+  60%, 100% { opacity: 0.15; }
+}
+
+.lib-anim-btn:hover .anim-demo-slow-zoom { animation: anim-slow-zoom 1.4s linear infinite; }
+@keyframes anim-slow-zoom {
+  0% { transform: scale(0.92); }
+  100% { transform: scale(1.22); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-anim-btn:hover .lib-anim-glyph {
+    animation: none !important;
+  }
+
+  .lib-fav-filter {
+    transition-duration: 1ms !important;
+  }
+}
+
+.lib-language {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.lib-language > label {
+  white-space: nowrap;
+}
+
+.lib-language .hc-select {
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.lib-translate {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.lib-translate-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.lib-translate-row .hc-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.lib-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.lib-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
